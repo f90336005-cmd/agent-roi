@@ -1,8 +1,12 @@
 # Agent ROI Lab
 
-Free, no-signup AI automation ROI calculator and field guide.
+[![Live site](https://img.shields.io/badge/live-Agent%20ROI%20Lab-0d6b5a)](https://f90336005-cmd.github.io/agent-roi/) [![License: MIT](https://img.shields.io/badge/license-MIT-d8f36b)](LICENSE)
 
-Live site: <https://f90336005-cmd.github.io/agent-roi/>
+Free, no-signup AI automation ROI calculator, readiness scorecard and plain-English field guides.
+
+**Live site:** <https://f90336005-cmd.github.io/agent-roi/>
+
+![Agent ROI Lab preview](og-image.png)
 
 ## What is here
 
@@ -15,6 +19,8 @@ Live site: <https://f90336005-cmd.github.io/agent-roi/>
 - `robots.txt`, `sitemap.xml`: search crawler basics.
 - `og-image.png`: 1200×630 social preview card; source renderer is `../make-og-image.py`.
 - Shareable state: after a user edits a field, both tools update the address bar locally with numeric parameters (ROI: `tasks,minutes,hourly,automation,review,aiCost,fixed,upfront`; scorecard: `s=eight digits 0-4`). "Copy link" copies the scenario. Hash/query values only enter network logs if the user opens/reloads that URL.
+- `llms.txt`: concise machine-readable summary of the tools, guides and limits for AI assistants and agents.
+- `LICENSE`: MIT for the site code and original content, subject to third-party trademarks and linked resources.
 
 ## Development
 
