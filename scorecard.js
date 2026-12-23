@@ -17,6 +17,14 @@
   const form = $("scoreForm");
   const sliders = FACTORS.map((f) => $(f.id));
   let last = null;
+  let touched = false;
+
+  function shareUrl(rows) {
+    const url = new URL(location.href);
+    url.search = "";
+    url.searchParams.set("s", rows.map((row) => row.value).join(""));
+    return url.toString();
+  }
 
   function band(score) {
     if (score >= 75) return { text: "Strong candidate for a bounded pilot", cls: "", summary: "The foundations look solid enough for a small, time-boxed test. That is not a guarantee: define a kill rule and measure review time, quality and cost during the pilot." };
@@ -56,6 +64,9 @@
     $("scoreFocus").innerHTML = focus.map((row) =>
       `<li><span>${row.num}</span><div><strong>${row.title.replace("&", "&amp;")} · ${row.value}/4</strong> ${row.suggestion}</div></li>`
     ).join("");
+    if (touched) {
+      try { history.replaceState(null, "", shareUrl(rows)); } catch (_) { /* file:// or restricted embed */ }
+    }
   }
 
   function setValues(values) {
@@ -63,24 +74,18 @@
     update();
   }
 
-  form.addEventListener("input", update);
-  form.addEventListener("submit", (event) => event.preventDefault());
-  $("loadExample").addEventListener("click", () => setValues(EXAMPLE));
-  $("clearAll").addEventListener("click", () => setValues(Object.fromEntries(FACTORS.map((f) => [f.id, 0]))));
+  function applyUrlParams() {
+    const s = new URLSearchParams(location.search).get("s");
+    if (!s || !/^[0-4]{8}$/.test(s)) return;
+    FACTORS.forEach((factor, index) => { $(factor.id).value = s[index]; });
+  }
 
-  $("copyScore").addEventListener("click", async () => {
-    if (!last) return;
-    const lines = [
-      "Agent ROI Lab — AI automation readiness score",
-      `Score: ${last.score}/100 — ${last.band.text}`,
-      ...last.rows.map((row) => `${row.title}: ${row.value}/4`),
-      "A readiness score is permission to run a small pilot, not a guarantee. Next: run the ROI calculator."
-    ];
-    const text = lines.join("\n");
-    const button = $("copyScore");
+  async function copyText(text, button, okLabel) {
+    const original = button.textContent;
+    let ok = false;
     try {
       await navigator.clipboard.writeText(text);
-      button.textContent = "Copied ✓";
+      ok = true;
     } catch (_) {
       const area = document.createElement("textarea");
       area.value = text;
@@ -89,13 +94,31 @@
       area.style.opacity = "0";
       document.body.appendChild(area);
       area.select();
-      let ok = false;
       try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
       document.body.removeChild(area);
-      button.textContent = ok ? "Copied ✓" : "Copy failed";
     }
-    setTimeout(() => { button.textContent = "Copy summary"; }, 1800);
+    button.textContent = ok ? okLabel : "Copy failed";
+    setTimeout(() => { button.textContent = original; }, 1800);
+  }
+
+  form.addEventListener("input", () => { touched = true; update(); });
+  form.addEventListener("submit", (event) => event.preventDefault());
+  $("loadExample").addEventListener("click", () => { touched = true; setValues(EXAMPLE); });
+  $("clearAll").addEventListener("click", () => { touched = true; setValues(Object.fromEntries(FACTORS.map((f) => [f.id, 0]))); });
+  $("copyScoreLink").addEventListener("click", () => copyText(shareUrl(last.rows), $("copyScoreLink"), "Link copied ✓"));
+
+  $("copyScore").addEventListener("click", () => {
+    if (!last) return;
+    const lines = [
+      "Agent ROI Lab — AI automation readiness score",
+      `Score: ${last.score}/100 — ${last.band.text}`,
+      ...last.rows.map((row) => `${row.title}: ${row.value}/4`),
+      "A readiness score is permission to run a small pilot, not a guarantee. Next: run the ROI calculator."
+    ];
+    const text = lines.join("\n");
+    return copyText(text, $("copyScore"), "Copied ✓");
   });
 
+  applyUrlParams();
   update();
 })();
