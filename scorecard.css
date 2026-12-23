@@ -51,6 +51,7 @@
 .focus-box li span { flex: 0 0 auto; display: inline-grid; place-items: center; width: 23px; height: 23px; border-radius: 7px; background: rgba(255,255,255,.1); color: var(--lime); font: 600 9px var(--mono); margin-top: 1px; }
 .focus-box li strong { display: block; color: #eef4df; font-weight: 600; }
 .score-panel-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(222,242,225,.16); padding-top: 15px; margin-top: 20px; color: #8eab9d; font-size: 10px; line-height: 1.5; }
+.score-actions { display: flex; align-items: center; flex: 0 0 auto; gap: 6px; }
 .score-panel .copy-btn { border-color: rgba(216,243,107,.32); color: var(--lime); background: transparent; padding: 6px 9px; border-radius: 8px; font-size: 10px; font-weight: 600; }
 .explain { border-top: 1px solid var(--line); padding: 74px 0 86px; }
 .explain-grid { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); gap: 62px; align-items: start; }
