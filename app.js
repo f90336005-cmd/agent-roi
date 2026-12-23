@@ -24,6 +24,18 @@
     upfront: 12000
   };
 
+  const QUERY_PARAMS = {
+    tasksPerMonth: "tasks",
+    minutesPerTask: "minutes",
+    hourlyCost: "hourly",
+    automationRate: "automation",
+    reviewMinutes: "review",
+    aiCostPerTask: "aiCost",
+    monthlyFixed: "fixed",
+    upfront: "upfront"
+  };
+  let touched = false;
+
   const $ = (id) => document.getElementById(id);
   const form = $("roiForm");
   const usd0 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -134,6 +146,9 @@
     pill.classList.toggle("warn", v.cls === "warn");
     pill.classList.toggle("negative", v.cls === "negative");
     $("verdictCopy").textContent = v.copy;
+    if (touched) {
+      try { history.replaceState(null, "", scenarioUrl()); } catch (_) { /* file:// or restricted embed */ }
+    }
   }
 
   function setValues(values) {
@@ -146,10 +161,50 @@
     if (first) first.focus({ preventScroll: true });
   }
 
-  form.addEventListener("input", update);
+  function scenarioUrl() {
+    const url = new URL(location.href);
+    url.search = "";
+    for (const [id, key] of Object.entries(QUERY_PARAMS)) url.searchParams.set(key, String(read(id)));
+    return url.toString();
+  }
+
+  function applyUrlParams() {
+    const params = new URLSearchParams(location.search);
+    for (const [id, key] of Object.entries(QUERY_PARAMS)) {
+      if (!params.has(key)) continue;
+      const value = Number(params.get(key));
+      if (!Number.isFinite(value) || value < 0) continue;
+      $(id).value = String(id === "automationRate" ? Math.min(100, value) : value);
+    }
+  }
+
+  async function copyText(text, button, okLabel) {
+    const original = button.textContent;
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch (_) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+      document.body.removeChild(area);
+    }
+    button.textContent = ok ? okLabel : "Copy failed";
+    setTimeout(() => { button.textContent = original; }, 1800);
+  }
+
+  form.addEventListener("input", () => { touched = true; update(); });
   form.addEventListener("submit", (event) => event.preventDefault());
-  $("resetDefaults").addEventListener("click", () => setValues(DEFAULTS));
-  $("loadConservative").addEventListener("click", () => setValues(SKEPTICAL));
+  $("resetDefaults").addEventListener("click", () => { touched = true; setValues(DEFAULTS); });
+  $("loadConservative").addEventListener("click", () => { touched = true; setValues(SKEPTICAL); });
+
+  $("copyLink").addEventListener("click", () => copyText(scenarioUrl(), $("copyLink"), "Link copied ✓"));
 
   $("copySummary").addEventListener("click", async () => {
     const r = lastResult;
@@ -187,5 +242,6 @@
     setTimeout(() => { button.textContent = "Copy summary"; }, 1800);
   });
 
+  applyUrlParams();
   update();
 })();
