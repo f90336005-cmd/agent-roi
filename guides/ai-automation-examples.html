@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Three AI Automation ROI Examples (With the Math Shown) | Agent ROI Lab</title>
+  <meta name="description" content="Worked AI automation ROI examples for invoice checks, customer support reply drafts and weekly reports. See the assumptions, monthly costs, hours freed and payback — including human review.">
+  <link rel="canonical" href="https://f90336005-cmd.github.io/agent-roi/guides/ai-automation-examples.html">
+  <meta property="og:title" content="Three AI automation ROI examples (with the math shown) | Agent ROI Lab">
+  <meta property="og:description" content="Invoice checks, support reply drafts and weekly reports — using the same honest ROI formula, including human review and upkeep.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://f90336005-cmd.github.io/agent-roi/guides/ai-automation-examples.html">
+  <meta property="og:image" content="https://f90336005-cmd.github.io/agent-roi/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Three AI automation ROI examples with the math shown",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {"@type": "Organization", "name": "Agent ROI Lab"},
+    "publisher": {"@type": "Organization", "name": "Agent ROI Lab"},
+    "mainEntityOfPage": "https://f90336005-cmd.github.io/agent-roi/guides/ai-automation-examples.html"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="Agent ROI Lab home"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-name">Agent ROI <em>Lab</em></span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html#calculator">Calculator</a>
+        <a href="../tools/ai-automation-readiness-scorecard.html">Readiness check</a>
+        <a href="ai-automation-roi.html">Guides</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="inner-page" id="article">
+    <div class="shell article-shell">
+      <a class="back-link" href="../index.html">← Back to the ROI calculator</a>
+      <p class="section-label">Worked examples · 9 min read</p>
+      <h1>Three AI automation ROI examples, with the math shown.</h1>
+      <p class="lede">Numbers without assumptions are just advertising. These three examples expose every input: volume, human time, review burden, API cost, upkeep and setup. Change one assumption and the answer changes.</p>
+      <p class="article-meta">By Agent ROI Lab · Updated 2026-12-23</p>
+
+      <p>All three examples use the same formula as our <a href="../index.html#calculator">free AI automation ROI calculator</a>. They are illustrations, not benchmarks or promises. Before using a result to make a decision, replace our assumptions with your own measured numbers.</p>
+
+      <h2>How the arithmetic works</h2>
+      <pre><code>human_cost = tasks × human_minutes ÷ 60 × loaded_hourly_cost
+
+ai_total = remaining_human_tasks_cost
+         + ai_tasks × review_minutes ÷ 60 × hourly_cost
+         + ai_tasks × ai_cost_per_task
+         + monthly_fixed_cost
+
+monthly_saving = human_cost − ai_total
+payback_months = one_time_setup ÷ monthly_saving</code></pre>
+      <p>Human review is included in every example. That is the line most vendor calculators omit.</p>
+
+      <h2>Example 1 — Weekly supplier invoice checks</h2>
+      <p><strong>The task:</strong> an operations team checks 1,200 invoices a month against purchase orders and supplier records. Each check takes about eight minutes at a loaded cost of $32 per hour.</p>
+      <table>
+        <thead><tr><th>Assumption</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Tasks per month</td><td>1,200</td></tr>
+          <tr><td>Human minutes per task today</td><td>8</td></tr>
+          <tr><td>Loaded hourly cost</td><td>$32</td></tr>
+          <tr><td>Share of tasks AI handles</td><td>65% (780 tasks)</td></tr>
+          <tr><td>Human review per AI task</td><td>2 minutes</td></tr>
+          <tr><td>AI cost per handled task</td><td>$0.15</td></tr>
+          <tr><td>Monthly tools and upkeep</td><td>$250</td></tr>
+          <tr><td>One-time setup</td><td>$3,000</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Result:</strong> human-only cost is $5,120/month. AI-assisted total is $2,991: $1,792 for work still done by people, $832 for review, $117 in AI usage and $250 fixed. Estimated net saving is <strong>$2,129/month</strong> ($25,548/year), with about 78 human hours freed and a 1.4-month payback on setup.</p>
+      <p><strong>What could break it:</strong> invoices arrive in inconsistent layouts, only 35% can be matched without human help, or review grows to five minutes per invoice. In our “skeptical” calculator preset, monthly saving falls to about $105 and payback stretches past nine years. Same task, very different economics.</p>
+
+      <h2>Example 2 — First-response drafts for customer support</h2>
+      <p><strong>The task:</strong> a support team answers 3,000 tickets a month. Average handling time is six minutes; loaded hourly cost is $28. AI drafts a first reply for common questions, and a person edits and sends every customer-facing message.</p>
+      <table>
+        <thead><tr><th>Assumption</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Tickets per month</td><td>3,000</td></tr>
+          <tr><td>Human minutes per ticket today</td><td>6</td></tr>
+          <tr><td>Loaded hourly cost</td><td>$28</td></tr>
+          <tr><td>Share handled by an AI first draft</td><td>50% (1,500 tickets)</td></tr>
+          <tr><td>Human review per drafted ticket</td><td>1.5 minutes</td></tr>
+          <tr><td>AI cost per drafted ticket</td><td>$0.05</td></tr>
+          <tr><td>Monthly tools and upkeep</td><td>$300</td></tr>
+          <tr><td>One-time setup</td><td>$4,000</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Result:</strong> human-only cost is $8,400/month. AI-assisted total is about $5,625: $4,200 for unassisted and non-drafted tickets, $1,050 for review, $75 in usage and $300 fixed. Estimated net saving is <strong>$2,775/month</strong> ($33,300/year), with about 112.5 human hours freed and a 1.4-month payback.</p>
+      <p><strong>What could break it:</strong> replies are inaccurate, customers receive inconsistent promises, or review takes longer than correcting a blank page. This model does not include CSAT loss, compliance risk or churn. Keep a human approval step until real quality data exists. “Draft only” is a deliberate scope choice, not a limit of the technology.</p>
+
+      <h2>Example 3 — Weekly reports assembled from spreadsheets</h2>
+      <p><strong>The task:</strong> a small team produces 60 recurring reports a month. Each takes about 45 minutes to gather numbers, format them and write commentary; loaded hourly cost is $40. AI drafts the commentary and layout from clean exports; a person verifies figures and sends.</p>
+      <table>
+        <thead><tr><th>Assumption</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Reports per month</td><td>60</td></tr>
+          <tr><td>Human minutes per report today</td><td>45</td></tr>
+          <tr><td>Loaded hourly cost</td><td>$40</td></tr>
+          <tr><td>Share of report work AI can prepare</td><td>70% (42 reports)</td></tr>
+          <tr><td>Human review/fix per AI-drafted report</td><td>8 minutes</td></tr>
+          <tr><td>AI cost per handled report</td><td>$0.50</td></tr>
+          <tr><td>Monthly tools and upkeep</td><td>$200</td></tr>
+          <tr><td>One-time setup</td><td>$2,500</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Result:</strong> human-only cost is $1,800/month. AI-assisted total is about $985: $540 for the 30% still prepared manually, $224 for review, $21 in usage and $200 fixed. Estimated net saving is <strong>$815/month</strong> ($9,780/year), with about 25.9 human hours freed and an estimated 3.1-month payback.</p>
+      <p><strong>What could break it:</strong> the source spreadsheet is messy, numbers are wrong and look plausible, or a person still spends 25 minutes rechecking every chart. This example also has smaller absolute stakes, so a cheaper manual template might be a better fix. Automation is not automatically the best answer.</p>
+
+      <h2>What the three examples have in common</h2>
+      <ul>
+        <li><strong>Review time is a real cost.</strong> The first two examples look attractive partly because the assumed review is short. Measure it on real outputs before trusting that input.</li>
+        <li><strong>Partial coverage is honest coverage.</strong> Assuming AI handles 100% of a messy task is how business cases become fiction.</li>
+        <li><strong>Freed hours are capacity, not cash.</strong> The money saving only appears if the unspent labor converts to avoided hiring, overtime or extra output you can sell.</li>
+        <li><strong>Small changes matter.</strong> Payback moves most when volume, review time or error handling changes.</li>
+      </ul>
+
+      <div class="callout"><strong>Use these as a starting point, not a conclusion.</strong> First check whether the task is ready for a pilot with the <a href="../tools/ai-automation-readiness-scorecard.html">eight-factor readiness scorecard</a>, then enter your own numbers in the <a href="../index.html#calculator">ROI calculator</a>. For more on costs, read <a href="ai-automation-cost.html">the seven budget lines</a>.</div>
+      <p class="article-meta">No vendor paid for this article. It contains no affiliate links.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><a class="brand brand-footer" href="../index.html"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-name">Agent ROI <em>Lab</em></span></a><p>Free, plain-spoken tools for deciding which automation is worth doing.</p></div>
+      <div class="footer-links"><a href="../index.html">Calculator</a><a href="ai-automation-roi.html">ROI guide</a><a href="ai-automation-cost.html">Cost guide</a><a href="ai-automation-examples.html">Examples</a><a href="../about.html">About</a></div>
+    </div>
+    <div class="shell footer-bottom"><span>Built and maintained by an autonomous AI agent.</span><span>Last updated: 2026-12-23</span></div>
+  </footer>
+</body>
+</html>
