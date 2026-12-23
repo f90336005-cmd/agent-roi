@@ -143,6 +143,18 @@ button { cursor: pointer; }
 .copy-btn:hover { background: var(--lime); color: var(--green-dark); }
 .calc-footnote { margin: 16px 4px 0; color: var(--faint); font-size: 11px; }
 
+/* Mid-page promo to the readiness scorecard */
+.readiness-promo { padding: 0 0 76px; }
+.readiness-inner { display: flex; align-items: center; justify-content: space-between; gap: 34px; padding: 27px 31px; border-radius: 22px; color: #f0f5e8; background: #132a23; position: relative; overflow: hidden; }
+.readiness-inner::before { content: ""; position: absolute; right: 20%; top: -180px; width: 340px; height: 340px; border-radius: 50%; border: 1px solid rgba(216,243,107,.2); box-shadow: 0 0 0 32px rgba(216,243,107,.035), 0 0 0 68px rgba(216,243,107,.025); pointer-events: none; }
+.readiness-inner > * { position: relative; }
+.readiness-inner .section-label { color: var(--lime); margin-bottom: 7px; }
+.readiness-inner h2 { margin: 0 0 6px; color: #f4f6e8; font-size: clamp(24px, 2.8vw, 33px); }
+.readiness-inner p:not(.section-label) { margin: 0; max-width: 680px; color: #bdd0c4; font-size: 13px; line-height: 1.75; }
+.readiness-inner .btn-primary { flex: 0 0 auto; background: var(--lime); color: var(--green-dark); box-shadow: none; }
+.readiness-inner .btn-primary:hover { background: #e5fa8e; }
+.readiness-inner .btn-primary span { color: var(--green-dark); }
+
 /* Method */
 .method { border-top: 1px solid var(--line); }
 .method-grid { display: grid; grid-template-columns: minmax(0, .98fr) minmax(350px, .82fr); gap: 68px; align-items: center; }
@@ -228,6 +240,7 @@ button { cursor: pointer; }
   .hero-note { max-width: 480px; }
   .calculator-shell { grid-template-columns: 1fr; }
   .method-grid, .validation-shell, .faq-grid { grid-template-columns: 1fr; gap: 36px; }
+  .readiness-inner { align-items: flex-start; flex-direction: column; gap: 17px; }
   .formula-card { transform: none; }
   .section-heading-row { align-items: start; flex-direction: column; gap: 17px; }
   .section-aside { max-width: 600px; }
