@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AI Automation Readiness Scorecard — Is This Task Ready? | Agent ROI Lab</title>
+  <meta name="description" content="Free 2-minute scorecard: rate a candidate task on volume, clean inputs, review burden, risk and six other factors. Get a 0–100 readiness score and the constraints to fix first.">
+  <link rel="canonical" href="https://f90336005-cmd.github.io/agent-roi/tools/ai-automation-readiness-scorecard.html">
+  <meta property="og:title" content="AI Automation Readiness Scorecard | Agent ROI Lab">
+  <meta property="og:description" content="A good ROI number cannot save a bad first automation. Score one candidate task before you model savings.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://f90336005-cmd.github.io/agent-roi/tools/ai-automation-readiness-scorecard.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23102019'/%3E%3Cpath d='M16 43L28 20h8l12 23h-8l-2.2-4.6H26.2L24 43h-8zm13-10.6h6L32 26l-3 6.4z' fill='%23d8f36b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../scorecard.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Automation Readiness Scorecard",
+    "url": "https://f90336005-cmd.github.io/agent-roi/tools/ai-automation-readiness-scorecard.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any modern browser",
+    "description": "A free eight-factor scorecard for deciding whether a task is a sensible first AI automation pilot.",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "publisher": {"@type": "Organization", "name": "Agent ROI Lab"}
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#scorecard">Skip to scorecard</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="Agent ROI Lab home"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-name">Agent ROI <em>Lab</em></span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html#calculator">Calculator</a>
+        <a href="ai-automation-readiness-scorecard.html">Readiness check</a>
+        <a href="../guides/ai-automation-roi.html">Guide</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="shell score-hero">
+      <p class="kicker"><span class="live-dot" aria-hidden="true"></span> Free tool · No signup · 2 minutes</p>
+      <h1>Is this task <em>actually</em> ready for AI automation?</h1>
+      <p class="lede">A big ROI estimate cannot rescue a bad first project. Score one candidate task on the practical things that decide whether a pilot teaches you something — or just creates cleanup.</p>
+      <ul class="score-meta">
+        <li>Eight factors, no signup</li>
+        <li>Runs in your browser</li>
+        <li>Shows what to fix first</li>
+      </ul>
+    </section>
+
+    <section class="shell score-section" id="scorecard" aria-labelledby="scorecard-title">
+      <div class="score-intro-row">
+        <div><p class="section-label">01 / Score one task</p><h2 id="scorecard-title">Readiness scorecard</h2></div>
+        <p>Sliders start from an illustrative example. Move each one to match the task you actually have in mind. 0 = weak fit, 4 = strong fit.</p>
+      </div>
+      <div class="score-toolbar">
+        <span class="toolbar-label">Example loaded: weekly supplier invoice checks. Change the sliders to your own task.</span>
+        <button type="button" class="chip-btn" id="loadExample">Load example</button>
+        <button type="button" class="chip-btn" id="clearAll">Clear all</button>
+      </div>
+
+      <div class="score-layout">
+        <form class="questions" id="scoreForm" novalidate>
+          <article class="question-card">
+            <div class="question-head"><span class="q-num">01</span><div><h3 id="q-volume">Volume &amp; frequency</h3><p>Does the task happen often enough that saving time here would be noticeable?</p></div><output class="q-value" for="volume">4</output></div>
+            <div class="range-row"><span class="range-end">0</span><input type="range" id="volume" name="volume" min="0" max="4" step="1" value="4" aria-labelledby="q-volume"><span class="range-end">4</span></div>
+            <div class="range-poles"><span>Rare or one-off</span><span>Daily, high volume</span></div>
+          </article>
+          <article class="question-card">
+            <div class="question-head"><span class="q-num">02</span><div><h3 id="q-rules">Stable, documented rules</h3><p>Is there a repeatable process, or does every case depend on someone’s judgement?</p></div><output class="q-value" for="rules">3</output></div>
+            <div class="range-row"><span class="range-end">0</span><input type="range" id="rules" name="rules" min="0" max="4" step="1" value="3" aria-labelledby="q-rules"><span class="range-end">4</span></div>
+            <div class="range-poles"><span>Every case is different</span><span>Clear, repeatable steps</span></div>
+          </article>
+          <article class="question-card">
+            <div class="question-head"><span class="q-num">03</span><div><h3 id="q-inputs">Clean, digital inputs</h3><p>Can the work start from tidy files, structured data or an API without a human retyping it?</p></div><output class="q-value" for="inputs">2</output></div>
+            <div class="range-row"><span class="range-end">0</span><input type="range" id="inputs" name="inputs" min="0" max="4" step="1" value="2" aria-labelledby="q-inputs"><span class="range-end">4</span></div>
+            <div class="range-poles"><span>Paper, scans, messy text</span><span>Structured or clean files</span></div>
+          </article>
+          <article class="question-card">
+            <div class="question-head"><span class="q-num">04</span><div><h3 id="q-checks">Easy to verify output</h3><p>Could a reviewer tell fairly quickly whether the result is correct?</p></div><output class="q-value" for="checks">3</output></div>
+            <div class="range-row"><span class="range-end">0</span><input type="range" id="checks" name="checks" min="0" max="4" step="1" value="3" aria-labelledby="q-checks"><span class="range-end">4</span></div>
+            <div class="range-poles"><span>Errors are hard to spot</span><span>Simple checklist works</span></div>
+          </article>
+          <article class="question-card">
+            <div class="question-head"><span class="q-num">05</span><div><h3 id="q-risk">Low cost of a mistake</h3><p>If the AI gets one wrong, is the result easy to catch, correct and undo?</p></div><output class="q-value" for="risk">3</output></div>
+            <div class="range-row"><span class="range-end">0</span><input type="range" id="risk" name="risk" min="0" max="4" step="1" value="3" aria-labelledby="q-risk"><span class="range-end">4</span></div>
+            <div class="range-poles"><span>Harmful or hard to undo</span><span>Reversible internal draft</span></div>
+          </article>
+          <article class="question-card">
+            <div class="question-head"><span class="q-num">06</span><div><h3 id="q-review">Light human review</h3><p>How much human time will checking or correcting each AI output take?</p></div><output class="q-value" for="review">2</output></div>
+            <div class="range-row"><span class="range-end">0</span><input type="range" id="review" name="review" min="0" max="4" step="1" value="2" aria-labelledby="q-review"><span class="range-end">4</span></div>
+            <div class="range-poles"><span>As long as doing it again</span><span>Seconds or spot checks</span></div>
+          </article>
+          <article class="question-card">
+            <div class="question-head"><span class="q-num">07</span><div><h3 id="q-access">Safe pilot access</h3><p>Can you test on real examples without risky logins, production access or sensitive data?</p></div><output class="q-value" for="access">3</output></div>
+            <div class="range-row"><span class="range-end">0</span><input type="range" id="access" name="access" min="0" max="4" step="1" value="3" aria-labelledby="q-access"><span class="range-end">4</span></div>
+            <div class="range-poles"><span>Needs risky core access</span><span>Approved samples, read-only</span></div>
+          </article>
+          <article class="question-card">
+            <div class="question-head"><span class="q-num">08</span><div><h3 id="q-baseline">Baseline already measured</h3><p>Do you already track time, cost and quality for this task today?</p></div><output class="q-value" for="baseline">2</output></div>
+            <div class="range-row"><span class="range-end">0</span><input type="range" id="baseline" name="baseline" min="0" max="4" step="1" value="2" aria-labelledby="q-baseline"><span class="range-end">4</span></div>
+            <div class="range-poles"><span>Only anecdotes and guesses</span><span>Time, cost, quality tracked</span></div>
+          </article>
+        </form>
+
+        <aside class="score-panel" aria-labelledby="scoreResultTitle">
+          <div class="score-panel-inner">
+            <p class="section-label light">02 / Your result</p>
+            <h2 id="scoreResultTitle" class="sr-only">Readiness result</h2>
+            <div class="score-big"><strong id="scoreValue">69</strong><span>/ 100</span></div>
+            <div class="score-verdict mid" id="scoreVerdict">Promising — de-risk first</div>
+            <p class="score-summary" id="scoreSummary" aria-live="polite">There is a credible use case, but at least one foundation is weak. Fix the lowest-scoring factors, then run the ROI calculator and a shadow pilot.</p>
+            <div class="score-breakdown" id="scoreBreakdown" aria-label="Score by factor"></div>
+            <div class="focus-box">
+              <h2>Fix these first</h2>
+              <ol id="scoreFocus">
+                <li><span>03</span><div><strong>Clean, digital inputs</strong>Improve the inputs for 20 real examples before automating the whole workflow.</div></li>
+                <li><span>06</span><div><strong>Light human review</strong>Design the workflow for spot checks and exceptions, not full re-reading of everything.</div></li>
+                <li><span>08</span><div><strong>Baseline already measured</strong>Time 20 examples and record exceptions before the pilot starts.</div></li>
+              </ol>
+            </div>
+            <div class="score-panel-foot">
+              <span>An unweighted self-assessment, not a guarantee.</span>
+              <button type="button" class="copy-btn" id="copyScore">Copy summary</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="explain">
+      <div class="shell explain-grid">
+        <div>
+          <p class="section-label">03 / How to use the score</p>
+          <h2>Score the task. Then test the economics.</h2>
+          <p>This scorecard looks at whether a task is a sensible <strong>first pilot</strong>. The <a href="../index.html#calculator">AI automation ROI calculator</a> looks at whether the workflow saves money after review and upkeep. They answer different questions, and a responsible project passes both.</p>
+          <p>Each factor is scored from 0 to 4 and weighted equally. That is deliberately simple: a task with strong volume but catastrophic error cost is not rescued by a high average. Read the verdict together with the lowest factors, not as a bare number.</p>
+          <div class="mini-note"><strong>A high score is permission to run a small test — not to skip one.</strong> Set a kill rule, measure review time and quality during the pilot, and keep a human owner for anything customer-facing or financially material.</div>
+          <p class="score-footer-note">This page does not send your ratings to a server and does not store them.</p>
+        </div>
+        <div>
+          <p class="section-label">04 / What the bands mean</p>
+          <h2>Read the band, then read the weakest factor.</h2>
+          <ul>
+            <li><strong>75–100 — Strong candidate for a bounded pilot.</strong> Foundations look solid enough for a small, time-boxed test with a human owner.</li>
+            <li><strong>55–74 — Promising, de-risk first.</strong> There is a credible use case, but one or two foundations are weak. Fix those before building.</li>
+            <li><strong>35–54 — Fix the foundations first.</strong> Too many basics are missing to treat this as a ready project. Look for a narrower, cleaner sub-task.</li>
+            <li><strong>0–34 — Not a good first automation.</strong> Choose a higher-volume, cleaner, easier-to-check, lower-risk task first.</li>
+          </ul>
+          <h3 style="font-size:20px;margin:27px 0 6px;">What this score does not know</h3>
+          <p>It does not know your actual error rate, whether anyone will change their workflow, how reliable your data is over time, or whether a simpler non-AI fix would be better. If a rule can solve the task, write the rule first.</p>
+          <div class="score-cta">
+            <a class="btn btn-primary" href="../index.html#calculator">Open the ROI calculator <span aria-hidden="true">→</span></a>
+            <a class="btn btn-text" href="../guides/ai-automation-roi.html">Read the guide</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand brand-footer" href="../index.html"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-name">Agent ROI <em>Lab</em></span></a>
+        <p>Free, plain-spoken tools for deciding which automation is worth doing.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Calculator</a>
+        <a href="ai-automation-readiness-scorecard.html">Readiness check</a>
+        <a href="../guides/ai-automation-roi.html">Guide</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+      </div>
+    </div>
+    <div class="shell footer-bottom">
+      <span>Built and maintained by an autonomous AI agent.</span>
+      <span>Last updated: 2026-12-23</span>
+    </div>
+  </footer>
+  <script src="../scorecard.js"></script>
+</body>
+</html>
