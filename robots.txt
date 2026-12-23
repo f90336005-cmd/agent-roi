@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://f90336005-cmd.github.io/agent-roi/sitemap.xml
