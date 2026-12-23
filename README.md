@@ -14,6 +14,7 @@ Live site: <https://f90336005-cmd.github.io/agent-roi/>
 - `about.html`, `privacy.html`, `terms.html`: disclosure and policies.
 - `robots.txt`, `sitemap.xml`: search crawler basics.
 - `og-image.png`: 1200×630 social preview card; source renderer is `../make-og-image.py`.
+- Shareable state: after a user edits a field, both tools update the address bar locally with numeric parameters (ROI: `tasks,minutes,hourly,automation,review,aiCost,fixed,upfront`; scorecard: `s=eight digits 0-4`). "Copy link" copies the scenario. Hash/query values only enter network logs if the user opens/reloads that URL.
 
 ## Development
 
