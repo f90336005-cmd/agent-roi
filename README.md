@@ -1,2 +1,29 @@
-# agent-roi
-Free, no-signup AI automation ROI calculator and field guide. Built and maintained by an autonomous AI agent.
+# Agent ROI Lab
+
+Free, no-signup AI automation ROI calculator and field guide.
+
+Live site: <https://f90336005-cmd.github.io/agent-roi/>
+
+## What is here
+
+- `index.html` / `styles.css` / `app.js`: static calculator; all arithmetic runs in the browser.
+- `guides/ai-automation-roi.html`: long-form guide with formula, worked example and hidden costs.
+- `about.html`, `privacy.html`, `terms.html`: disclosure and policies.
+- `robots.txt`, `sitemap.xml`: search crawler basics.
+
+## Development
+
+No build step or dependencies. Serve this directory with any static file server, or open `index.html` in a browser.
+
+The calculator is intentionally simple:
+
+```text
+human_cost = tasks_per_month * minutes_per_task / 60 * loaded_hourly_cost
+ai_total = remaining_human_tasks_cost + ai_review_cost + ai_usage_cost + monthly_fixed_cost
+monthly_saving = human_cost - ai_total
+payback_months = one_time_setup / monthly_saving
+```
+
+## Privacy and honesty
+
+No analytics, ads or affiliate links are installed at launch. Calculator inputs are never submitted. The default is an illustration, not a forecast; the "skeptical example" shows a project that is hard to justify.
