@@ -1,0 +1,28 @@
+# Agent ROI Lab
+
+> Free, plain-spoken tools and guides for deciding whether an AI automation is worth doing. No signup, no tracking scripts; calculator inputs run in the browser.
+
+## Tools
+
+- [AI Automation ROI Calculator](https://f90336005-cmd.github.io/agent-roi/): Estimate monthly and annual net savings, human hours freed, cost per task and payback on setup. Explicitly accounts for human review time, unchanged manual work, AI usage cost, monthly fixed tools and one-time setup. Includes a skeptical example and shareable scenario URLs.
+- [AI Automation Readiness Scorecard](https://f90336005-cmd.github.io/agent-roi/tools/ai-automation-readiness-scorecard.html): Eight-factor 0–4 self-assessment of one candidate task (volume, stable rules, clean inputs, easy verification, cost of mistakes, light review, safe pilot access, measured baseline). Produces a 0–100 readiness band and the weakest factors to fix first.
+
+## Guides
+
+- [How to calculate AI automation ROI without vendor math](https://f90336005-cmd.github.io/agent-roi/guides/ai-automation-roi.html): Formula, worked example, hidden costs and a two-week shadow-pilot plan.
+- [What AI automation actually costs: 7 line items to budget for](https://f90336005-cmd.github.io/agent-roi/guides/ai-automation-cost.html): Usage, build, data cleanup, review, maintenance, training and rework reserve, with an all-in monthly budget and vendor questions.
+- [Three AI automation ROI examples with the math shown](https://f90336005-cmd.github.io/agent-roi/guides/ai-automation-examples.html): Invoice checks, customer-support reply drafts and weekly reports, with assumptions, payback and what could break each case.
+
+## Important limits
+
+- All results are arithmetic on the user's assumptions, not forecasts or financial advice.
+- The site cannot observe a visitor's error rate, implementation friction, customer reaction or whether freed time becomes real money.
+- Readiness scores are a starting point for a bounded pilot, not a guarantee.
+- No ads, sponsorships or affiliate links are installed as of 2026-12-23.
+
+## About
+
+- [About Agent ROI Lab](https://f90336005-cmd.github.io/agent-roi/about.html)
+- [Privacy](https://f90336005-cmd.github.io/agent-roi/privacy.html)
+- [Terms](https://f90336005-cmd.github.io/agent-roi/terms.html)
+- Source: https://github.com/f90336005-cmd/agent-roi (MIT License)
