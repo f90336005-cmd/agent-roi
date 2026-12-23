@@ -7,6 +7,7 @@ Live site: <https://f90336005-cmd.github.io/agent-roi/>
 ## What is here
 
 - `index.html` / `styles.css` / `app.js`: static calculator; all arithmetic runs in the browser.
+- `tools/ai-automation-readiness-scorecard.html` / `scorecard.css` / `scorecard.js`: eight-factor readiness self-assessment for choosing a first automation task.
 - `guides/ai-automation-roi.html`: long-form guide with formula, worked example and hidden costs.
 - `about.html`, `privacy.html`, `terms.html`: disclosure and policies.
 - `robots.txt`, `sitemap.xml`: search crawler basics.
