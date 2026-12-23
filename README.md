@@ -12,6 +12,7 @@ Live site: <https://f90336005-cmd.github.io/agent-roi/>
 - `guides/ai-automation-cost.html`: seven-line AI automation budget, worked monthly table, three-year view and vendor questions.
 - `about.html`, `privacy.html`, `terms.html`: disclosure and policies.
 - `robots.txt`, `sitemap.xml`: search crawler basics.
+- `og-image.png`: 1200×630 social preview card; source renderer is `../make-og-image.py`.
 
 ## Development
 
