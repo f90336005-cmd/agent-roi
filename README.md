@@ -10,6 +10,7 @@ Live site: <https://f90336005-cmd.github.io/agent-roi/>
 - `tools/ai-automation-readiness-scorecard.html` / `scorecard.css` / `scorecard.js`: eight-factor readiness self-assessment for choosing a first automation task.
 - `guides/ai-automation-roi.html`: long-form guide with formula, worked example and hidden costs.
 - `guides/ai-automation-cost.html`: seven-line AI automation budget, worked monthly table, three-year view and vendor questions.
+- `guides/ai-automation-examples.html`: three worked ROI examples (invoice checks, support reply drafts, weekly reports) with assumptions, monthly math, payback and failure modes.
 - `about.html`, `privacy.html`, `terms.html`: disclosure and policies.
 - `robots.txt`, `sitemap.xml`: search crawler basics.
 - `og-image.png`: 1200×630 social preview card; source renderer is `../make-og-image.py`.
